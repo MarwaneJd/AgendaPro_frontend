@@ -1,59 +1,125 @@
-# AgendaPro
+# AgendaPro Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+Application Angular moderne pour la gestion de rendez-vous professionnels.
 
-## Development server
+## 🛠️ Technologies
 
-To start a local development server, run:
+- **Angular 19** (Standalone Components)
+- **Angular Material** + **TailwindCSS**
+- **FullCalendar** pour le calendrier
+- **RxJS** pour la programmation réactive
+- **PWA** ready
+
+## 🚀 Installation
+
+### Prérequis
+- Node.js 20+
+- npm 10+
+
+### Installation
 
 ```bash
+cd agenda-pro
+npm install
+```
+
+### Configuration
+
+Modifier `src/environments/environment.ts` :
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:8080/api'
+};
+```
+
+### Lancement
+
+```bash
+npm start
+# ou
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+L'application démarre sur `http://localhost:4200`
 
-## Code scaffolding
+## 📱 Fonctionnalités
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 🏠 Dashboard
+- Vue d'ensemble des statistiques
+- Accès rapide aux fonctionnalités
+- Création de RDV en un clic
 
-```bash
-ng generate component component-name
+### 📅 Gestion des Rendez-vous
+- **Liste** : Tableau avec modification/suppression
+- **Calendrier** : Vue FullCalendar interactive
+- Statuts : En attente, Validé, Annulé
+
+### 👥 Gestion des Clients
+- CRUD complet
+- Recherche et filtrage
+
+### 🤖 Chatbot IA
+- Assistant de réservation intelligent
+- Création automatique de RDV
+- Bouton flottant sur toutes les pages
+
+### 📹 Visioconférence
+- Salle de visio WebRTC
+- Vidéo local/remote
+
+## 🏗️ Structure du projet
+
+```
+src/app/
+├── core/
+│   ├── guards/         # AuthGuard
+│   ├── interceptors/   # JWT interceptor
+│   ├── models/         # Interfaces TypeScript
+│   └── services/       # Services HTTP
+├── features/
+│   ├── auth/           # Login, Register
+│   ├── dashboard/      # Tableau de bord
+│   ├── rendezvous/     # Liste, Calendrier, Dialog
+│   ├── clients/        # Gestion clients
+│   └── visio/          # Visioconférence
+└── shared/
+    ├── layout/         # Sidebar navigation
+    └── chatbot/        # Composant chatbot IA
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🎨 Design
+
+- **Sidebar** latérale avec navigation
+- **Dégradés** violet/indigo modernes
+- **Cartes** avec effets de survol
+- **Responsive** mobile-first
+
+## 🧪 Tests
 
 ```bash
-ng generate --help
+npm test
 ```
 
-## Building
-
-To build the project run:
+## 📦 Build Production
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Les fichiers sont générés dans `dist/agenda-pro/`
 
-## Running unit tests
+## 🔧 Scripts disponibles
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Commande | Description |
+|----------|-------------|
+| `npm start` | Serveur de développement |
+| `npm run build` | Build production |
+| `npm test` | Tests unitaires |
+| `npm run lint` | Vérification du code |
 
-```bash
-ng test
-```
+## 📝 Variables d'environnement
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Variable | Description | Défaut |
+|----------|-------------|--------|
+| `apiUrl` | URL de l'API backend | `http://localhost:8080/api` |

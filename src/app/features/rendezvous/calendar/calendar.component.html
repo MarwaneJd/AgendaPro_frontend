@@ -1,0 +1,36 @@
+<div class="dashboard-layout">
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
+                        <mat-icon class="text-white text-xl">calendar_month</mat-icon>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Agenda</h1>
+                        <p class="text-xs text-gray-500">Gérez vos rendez-vous</p>
+                    </div>
+                </div>
+                <nav class="flex items-center gap-3">
+                    <button mat-raised-button color="primary" (click)="openAddDialog()">
+                        <mat-icon>add</mat-icon>
+                        Nouveau RDV
+                    </button>
+                    <button mat-stroked-button routerLink="/dashboard" class="!border-gray-200">
+                        <mat-icon>arrow_back</mat-icon>
+                        Retour Dashboard
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+            <full-calendar [options]="calendarOptions"></full-calendar>
+        </div>
+    </main>
+</div>

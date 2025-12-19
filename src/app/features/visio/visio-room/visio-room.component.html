@@ -1,0 +1,37 @@
+<div class="p-6 bg-gray-900 min-h-screen text-white flex flex-col">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">Salle de Visioconférence</h1>
+        <button mat-stroked-button color="warn" routerLink="/dashboard">Quitter</button>
+    </div>
+
+    <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Local Video -->
+        <div class="relative bg-black rounded-xl overflow-hidden shadow-2xl border border-gray-700">
+            <video #localVideo autoplay muted playsinline class="w-full h-full object-cover"></video>
+            <div class="absolute bottom-4 left-4 bg-black/50 px-3 py-1 rounded text-sm">Vous</div>
+        </div>
+
+        <!-- Remote Video -->
+        <div
+            class="relative bg-black rounded-xl overflow-hidden shadow-2xl border border-gray-700 flex items-center justify-center">
+            <video #remoteVideo autoplay playsinline class="w-full h-full object-cover"></video>
+            <div *ngIf="!isConnected" class="absolute text-gray-400">En attente du correspondant...</div>
+            <div *ngIf="isConnected" class="absolute bottom-4 left-4 bg-black/50 px-3 py-1 rounded text-sm">
+                Correspondant</div>
+        </div>
+    </div>
+
+    <div class="mt-6 flex justify-center gap-4">
+        <button mat-raised-button color="primary" (click)="startCall()" *ngIf="!isConnected">Démarrer l'appel
+            (Initiateur)</button>
+        <button mat-raised-button color="accent" (click)="joinCall()" *ngIf="!isConnected">Rejoindre l'appel</button>
+
+        <!-- Manual Signaling Input for Demo -->
+        <div class="flex gap-2 items-center" *ngIf="!isConnected">
+            <input #signalInput type="text" placeholder="Coller signal data ici"
+                class="px-3 py-2 rounded text-black w-64">
+            <button mat-icon-button class="bg-white text-black"
+                (click)="manualSignal(signalInput.value)"><mat-icon>send</mat-icon></button>
+        </div>
+    </div>
+</div>

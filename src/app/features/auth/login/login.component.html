@@ -1,0 +1,38 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="logo">
+        <mat-icon>calendar_today</mat-icon>
+      </div>
+      <h1>Bienvenue</h1>
+      <p>Connectez-vous à votre compte AgendaPro</p>
+    </div>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <mat-icon matPrefix>email</mat-icon>
+        <input matInput formControlName="email" type="email" placeholder="exemple@email.com">
+        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Email invalide</mat-error>
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email requis</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Mot de passe</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput formControlName="password" type="password" placeholder="••••••••">
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Mot de passe requis</mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid" class="w-full">
+        <mat-icon>login</mat-icon>
+        Se connecter
+      </button>
+    </form>
+    
+    <div class="auth-footer">
+      <p>Pas encore de compte ? <a routerLink="/auth/register">Créer un compte</a></p>
+    </div>
+  </div>
+</div>
+

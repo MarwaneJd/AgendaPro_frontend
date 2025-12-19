@@ -1,0 +1,97 @@
+<div class="dashboard-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">
+                Bonjour, <span class="highlight">{{ currentUser?.nom }}</span> 👋
+            </h1>
+            <p class="page-subtitle">Bienvenue sur votre tableau de bord. Voici un aperçu de votre activité.</p>
+        </div>
+        <div class="header-actions">
+            <button mat-flat-button color="primary" (click)="openAddRdvDialog()" class="create-btn">
+                <mat-icon>add</mat-icon>
+                Nouveau RDV
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <!-- Stat Card 1 - Rendez-vous -->
+        <div class="stat-card" routerLink="/rendezvous/list">
+            <div class="stat-header">
+                <div class="stat-icon primary">
+                    <mat-icon>event</mat-icon>
+                </div>
+                <span class="stat-badge primary">Cette semaine</span>
+            </div>
+            <div class="stat-value">{{ stats.rendezvousCount }}</div>
+            <p class="stat-label">Rendez-vous à venir</p>
+            <div class="stat-footer">
+                <span class="stat-link">Voir la liste <mat-icon>arrow_forward</mat-icon></span>
+            </div>
+        </div>
+
+        <!-- Stat Card 2 - Clients -->
+        <div class="stat-card" routerLink="/clients">
+            <div class="stat-header">
+                <div class="stat-icon accent">
+                    <mat-icon>people</mat-icon>
+                </div>
+                <span class="stat-badge accent">Total</span>
+            </div>
+            <div class="stat-value accent">{{ stats.clientsCount }}</div>
+            <p class="stat-label">Clients actifs</p>
+            <div class="stat-footer">
+                <span class="stat-link">Gérer les clients <mat-icon>arrow_forward</mat-icon></span>
+            </div>
+        </div>
+
+        <!-- Stat Card 3 - Prochain RDV -->
+        <div class="stat-card" routerLink="/rendezvous/calendar">
+            <div class="stat-header">
+                <div class="stat-icon success">
+                    <mat-icon>schedule</mat-icon>
+                </div>
+                <span class="stat-badge success">Prochain</span>
+            </div>
+            <div *ngIf="stats.nextRendezvous; else noRdv" class="next-rdv-info">
+                <p class="next-rdv-client">{{ stats.nextRendezvous.clientName }}</p>
+                <p class="next-rdv-time">
+                    <mat-icon>event</mat-icon>
+                    {{ stats.nextRendezvous.date | date:'dd MMM yyyy' }} à {{ stats.nextRendezvous.heureDebut }}
+                </p>
+            </div>
+            <ng-template #noRdv>
+                <p class="no-rdv">Aucun rendez-vous prévu</p>
+            </ng-template>
+            <div class="stat-footer">
+                <span class="stat-link">Voir le calendrier <mat-icon>arrow_forward</mat-icon></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Banner -->
+    <div class="quick-actions-banner">
+        <div class="banner-content">
+            <div class="banner-text">
+                <h3>Prêt à planifier votre journée ?</h3>
+                <p>Créez un nouveau rendez-vous ou consultez votre agenda complet.</p>
+            </div>
+            <div class="banner-actions">
+                <button mat-flat-button (click)="openAddRdvDialog()" class="banner-btn primary">
+                    <mat-icon>add</mat-icon>
+                    Nouveau RDV
+                </button>
+                <button mat-stroked-button routerLink="/rendezvous/list" class="banner-btn secondary">
+                    <mat-icon>list_alt</mat-icon>
+                    Liste des RDV
+                </button>
+                <button mat-stroked-button routerLink="/rendezvous/calendar" class="banner-btn secondary">
+                    <mat-icon>calendar_month</mat-icon>
+                    Calendrier
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
